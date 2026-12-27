@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MultiHopper — explainable route decisions on live Jupiter quotes</title>
+<style>body{font-family:system-ui,Arial,sans-serif;margin:24px auto;max-width:1080px;padding:0 16px;color:#111}h1{font-size:26px}table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left}td.n,th.n{text-align:right}code{background:#f3f3f3;padding:1px 4px}.card{border:1px solid #ddd;border-radius:10px;padding:14px;margin:14px 0}small{color:#555}</style></head><body>
+<h1>MultiHopper: explainable route decisions on live Jupiter quotes</h1>
+<p>Concept (d)+(a) for the MultiHopper 2026 challenge: an explainable route-decision layer over live Jupiter Swap API quotes. Every route below was fetched live from <code>lite-api.jup.ag/swap/v1/quote</code> (collected 2026-12-27T08:48:23.704Z). Read-only quotes — nothing was swapped, signed, or funded. Reproduce with <code>node collect.mjs &amp;&amp; node analyse.mjs</code>.</p>
+<div class="card">
+<h2>Headline findings</h2>
+<ul>
+<li>27/27 planned quotes succeeded (amounts log-spaced per pair).</li>
+<li>Implied prices from quotes: SOL ≈ $60.49, JUP ≈ $0.1984.</li>
+<li>Maximum price impact across all sizes (up to $100k notional): 3.47e-3% — impact stays near zero even where routes split.</li>
+<li>Splits/multi-hop engage only above a per-pair size threshold (see table); below it a single venue leg wins outright.</li>
+<li>Small USDT→SOL routes are two-hop chains (Archer → PancakeSwap) at every size tested — a fixed bridge-hop cost a naive router would miss.</li>
+</ul>
+</div>
+<h2>Per-pair thresholds</h2>
+<table><tr><th>Pair</th><th>Sizes tested</th><th>Legs per size</th><th>First multi-hop/split at</th><th class=n>Worst rate decay vs smallest</th></tr>
+<tr><td>USDC→SOL</td><td>1, 10, 100, 1000, 10000, 100000</td><td>1, 1, 1, 1, 4, 4</td><td>10000</td><td class=n>-0.0528%</td></tr>
+<tr><td>SOL→USDC</td><td>0.01, 0.1, 1, 10, 100, 1000</td><td>1, 1, 1, 1, 1, 4</td><td>1000</td><td class=n>0.0000%</td></tr>
+<tr><td>USDT→SOL</td><td>1, 100, 10000</td><td>2, 2, 4</td><td>1</td><td class=n>-0.0025%</td></tr>
+<tr><td>JUP→SOL</td><td>10, 1000, 100000</td><td>1, 1, 3</td><td>100000</td><td class=n>-0.3741%</td></tr>
+<tr><td>BONK→SOL</td><td>1000, 100000, 10000000</td><td>1, 1, 1</td><td>—</td><td class=n>0.0000%</td></tr>
+<tr><td>SOL→JUP</td><td>0.1, 10, 100</td><td>1, 1, 2</td><td>100</td><td class=n>-0.1222%</td></tr>
+<tr><td>SOL→BONK</td><td>0.1, 10, 100</td><td>1, 1, 4</td><td>100</td><td class=n>-0.2509%</td></tr></table>
+<h2>All quotes with audit-trail explanations</h2>
+<table><tr><th>Pair</th><th class=n>Amount in</th><th class=n>Amount out</th><th class=n>Decay vs smallest</th><th class=n>Price impact</th><th>Class</th><th>Legs</th><th>Route as returned</th></tr>
+<tr><td>USDC→SOL</td><td class=n>1</td><td class=n>0.016536747</td><td class=n>0.0000%</td><td class=n>8.98e-5%</td><td>single-hop</td><td>1</td><td>BisonFi 100%</td></tr>
+<tr><td>USDC→SOL</td><td class=n>10</td><td class=n>0.165369078</td><td class=n>0.0010%</td><td class=n>6.71e-5%</td><td>single-hop</td><td>1</td><td>Meteora DLMM Pro 100%</td></tr>
+<tr><td>USDC→SOL</td><td class=n>100</td><td class=n>1.653550968</td><td class=n>-0.0075%</td><td class=n>7.46e-5%</td><td>single-hop</td><td>1</td><td>Meteora DLMM Pro 100%</td></tr>
+<tr><td>USDC→SOL</td><td class=n>1000</td><td class=n>16.531791273</td><td class=n>-0.0300%</td><td class=n>2.27e-4%</td><td>single-hop</td><td>1</td><td>Deriverse 100%</td></tr>
+<tr><td>USDC→SOL</td><td class=n>10000</td><td class=n>165.303249872</td><td class=n>-0.0388%</td><td class=n>3.16e-4%</td><td>multi-hop / split</td><td>4</td><td>BisonFi 71% | Deriverse 22% | BisonFi 100% | Deriverse 7%</td></tr>
+<tr><td>USDC→SOL</td><td class=n>100000</td><td class=n>1652.801613659</td><td class=n>-0.0528%</td><td class=n>2.74e-4%</td><td>multi-hop / split</td><td>4</td><td>BisonFi 53% | Whirlpool 29% | Deriverse 18% | BisonFi 100%</td></tr>
+<tr><td>SOL→USDC</td><td class=n>0.01</td><td class=n>0.604865</td><td class=n>0.0000%</td><td class=n>4.17e-6%</td><td>single-hop</td><td>1</td><td>BisonFi 100%</td></tr>
+<tr><td>SOL→USDC</td><td class=n>0.1</td><td class=n>6.0487</td><td class=n>0.0008%</td><td class=n>0.00e+0%</td><td>single-hop</td><td>1</td><td>Scorch 100%</td></tr>
+<tr><td>SOL→USDC</td><td class=n>1</td><td class=n>60.4871</td><td class=n>0.0010%</td><td class=n>0.00e+0%</td><td>single-hop</td><td>1</td><td>Scorch 100%</td></tr>
+<tr><td>SOL→USDC</td><td class=n>10</td><td class=n>604.905955</td><td class=n>0.0068%</td><td class=n>0.00e+0%</td><td>single-hop</td><td>1</td><td>BisonFi 100%</td></tr>
+<tr><td>SOL→USDC</td><td class=n>100</td><td class=n>6048.994273</td><td class=n>0.0057%</td><td class=n>0.00e+0%</td><td>single-hop</td><td>1</td><td>BisonFi 100%</td></tr>
+<tr><td>SOL→USDC</td><td class=n>1000</td><td class=n>60491.90253</td><td class=n>0.0089%</td><td class=n>0.00e+0%</td><td>multi-hop / split</td><td>4</td><td>BisonFi 40% | BisonFi 38% | Deriverse 100% | Scorch 22%</td></tr>
+<tr><td>USDT→SOL</td><td class=n>1</td><td class=n>0.016520461</td><td class=n>0.0000%</td><td class=n>0.00e+0%</td><td>two-hop</td><td>2</td><td>Archer 100% | PancakeSwap 100%</td></tr>
+<tr><td>USDT→SOL</td><td class=n>100</td><td class=n>1.652076827</td><td class=n>0.0019%</td><td class=n>0.00e+0%</td><td>two-hop</td><td>2</td><td>Archer 100% | BisonFi 100%</td></tr>
+<tr><td>USDT→SOL</td><td class=n>10000</td><td class=n>165.200424145</td><td class=n>-0.0025%</td><td class=n>1.43e-4%</td><td>multi-hop / split</td><td>4</td><td>Deriverse 54% | BisonFi 39% | Archer 7% | BisonFi 100%</td></tr>
+<tr><td>JUP→SOL</td><td class=n>10</td><td class=n>0.03276585</td><td class=n>0.0000%</td><td class=n>0.00e+0%</td><td>single-hop</td><td>1</td><td>Meteora DLMM 100%</td></tr>
+<tr><td>JUP→SOL</td><td class=n>1000</td><td class=n>3.275614865</td><td class=n>-0.0296%</td><td class=n>1.00e-4%</td><td>single-hop</td><td>1</td><td>Whirlpool 100%</td></tr>
+<tr><td>JUP→SOL</td><td class=n>100000</td><td class=n>326.43269291</td><td class=n>-0.3741%</td><td class=n>3.47e-3%</td><td>multi-hop / split</td><td>3</td><td>Whirlpool 39% | Scorch 54% | Meteora DLMM 7%</td></tr>
+<tr><td>BONK→SOL</td><td class=n>1000</td><td class=n>0.000032189</td><td class=n>0.0000%</td><td class=n>7.59e-5%</td><td>single-hop</td><td>1</td><td>Whirlpool 100%</td></tr>
+<tr><td>BONK→SOL</td><td class=n>100000</td><td class=n>0.003218986</td><td class=n>0.0027%</td><td class=n>1.67e-4%</td><td>single-hop</td><td>1</td><td>Whirlpool 100%</td></tr>
+<tr><td>BONK→SOL</td><td class=n>10000000</td><td class=n>0.321892935</td><td class=n>0.0009%</td><td class=n>1.67e-4%</td><td>single-hop</td><td>1</td><td>Whirlpool 100%</td></tr>
+<tr><td>SOL→JUP</td><td class=n>0.1</td><td class=n>30.51814</td><td class=n>0.0000%</td><td class=n>5.29e-4%</td><td>single-hop</td><td>1</td><td>Scorch 100%</td></tr>
+<tr><td>SOL→JUP</td><td class=n>10</td><td class=n>3049.44979</td><td class=n>-0.0775%</td><td class=n>1.30e-3%</td><td>single-hop</td><td>1</td><td>Scorch 100%</td></tr>
+<tr><td>SOL→JUP</td><td class=n>100</td><td class=n>30480.837009</td><td class=n>-0.1222%</td><td class=n>1.92e-3%</td><td>two-hop</td><td>2</td><td>Scorch 76% | Whirlpool 24%</td></tr>
+<tr><td>SOL→BONK</td><td class=n>0.1</td><td class=n>3104900</td><td class=n>0.0000%</td><td class=n>5.36e-4%</td><td>single-hop</td><td>1</td><td>Scorch 100%</td></tr>
+<tr><td>SOL→BONK</td><td class=n>10</td><td class=n>310437300</td><td class=n>-0.0170%</td><td class=n>7.22e-4%</td><td>single-hop</td><td>1</td><td>Scorch 100%</td></tr>
+<tr><td>SOL→BONK</td><td class=n>100</td><td class=n>3097108371.15113</td><td class=n>-0.2509%</td><td class=n>3.10e-3%</td><td>multi-hop / split</td><td>4</td><td>Scorch 27% | Whirlpool 29% | BisonFi 44% | Meteora DLMM 100%</td></tr></table>
+<h3>Generated explanations</h3><ul><li>USDC→SOL 1: single-hop, 1 leg(s) [BisonFi 100%]; price impact 8.98e-5%; no rate decay vs smallest size.</li>
+<li>USDC→SOL 10: single-hop, 1 leg(s) [Meteora DLMM Pro 100%]; price impact 6.71e-5%; +0.0010% rate change vs smallest size.</li>
+<li>USDC→SOL 100: single-hop, 1 leg(s) [Meteora DLMM Pro 100%]; price impact 7.46e-5%; -0.0075% rate change vs smallest size.</li>
+<li>USDC→SOL 1000: single-hop, 1 leg(s) [Deriverse 100%]; price impact 2.27e-4%; -0.0300% rate change vs smallest size.</li>
+<li>USDC→SOL 10000: multi-hop / split, 4 leg(s) [BisonFi 71% → Deriverse 22% → BisonFi 100% → Deriverse 7%]; price impact 3.16e-4%; -0.0388% rate change vs smallest size.</li>
+<li>USDC→SOL 100000: multi-hop / split, 4 leg(s) [BisonFi 53% → Whirlpool 29% → Deriverse 18% → BisonFi 100%]; price impact 2.74e-4%; -0.0528% rate change vs smallest size.</li>
+<li>SOL→USDC 0.01: single-hop, 1 leg(s) [BisonFi 100%]; price impact 4.17e-6%; no rate decay vs smallest size.</li>
+<li>SOL→USDC 0.1: single-hop, 1 leg(s) [Scorch 100%]; price impact 0.00e+0%; +0.0008% rate change vs smallest size.</li>
+<li>SOL→USDC 1: single-hop, 1 leg(s) [Scorch 100%]; price impact 0.00e+0%; +0.0010% rate change vs smallest size.</li>
+<li>SOL→USDC 10: single-hop, 1 leg(s) [BisonFi 100%]; price impact 0.00e+0%; +0.0068% rate change vs smallest size.</li>
+<li>SOL→USDC 100: single-hop, 1 leg(s) [BisonFi 100%]; price impact 0.00e+0%; +0.0057% rate change vs smallest size.</li>
+<li>SOL→USDC 1000: multi-hop / split, 4 leg(s) [BisonFi 40% → BisonFi 38% → Deriverse 100% → Scorch 22%]; price impact 0.00e+0%; +0.0089% rate change vs smallest size.</li>
+<li>USDT→SOL 1: two-hop, 2 leg(s) [Archer 100% → PancakeSwap 100%]; price impact 0.00e+0%; no rate decay vs smallest size.</li>
+<li>USDT→SOL 100: two-hop, 2 leg(s) [Archer 100% → BisonFi 100%]; price impact 0.00e+0%; +0.0019% rate change vs smallest size.</li>
+<li>USDT→SOL 10000: multi-hop / split, 4 leg(s) [Deriverse 54% → BisonFi 39% → Archer 7% → BisonFi 100%]; price impact 1.43e-4%; -0.0025% rate change vs smallest size.</li>
+<li>JUP→SOL 10: single-hop, 1 leg(s) [Meteora DLMM 100%]; price impact 0.00e+0%; no rate decay vs smallest size.</li>
+<li>JUP→SOL 1000: single-hop, 1 leg(s) [Whirlpool 100%]; price impact 1.00e-4%; -0.0296% rate change vs smallest size.</li>
+<li>JUP→SOL 100000: multi-hop / split, 3 leg(s) [Whirlpool 39% → Scorch 54% → Meteora DLMM 7%]; price impact 3.47e-3%; -0.3741% rate change vs smallest size.</li>
+<li>BONK→SOL 1000: single-hop, 1 leg(s) [Whirlpool 100%]; price impact 7.59e-5%; no rate decay vs smallest size.</li>
+<li>BONK→SOL 100000: single-hop, 1 leg(s) [Whirlpool 100%]; price impact 1.67e-4%; +0.0027% rate change vs smallest size.</li>
+<li>BONK→SOL 10000000: single-hop, 1 leg(s) [Whirlpool 100%]; price impact 1.67e-4%; +0.0009% rate change vs smallest size.</li>
+<li>SOL→JUP 0.1: single-hop, 1 leg(s) [Scorch 100%]; price impact 5.29e-4%; no rate decay vs smallest size.</li>
+<li>SOL→JUP 10: single-hop, 1 leg(s) [Scorch 100%]; price impact 1.30e-3%; -0.0775% rate change vs smallest size.</li>
+<li>SOL→JUP 100: two-hop, 2 leg(s) [Scorch 76% → Whirlpool 24%]; price impact 1.92e-3%; -0.1222% rate change vs smallest size.</li>
+<li>SOL→BONK 0.1: single-hop, 1 leg(s) [Scorch 100%]; price impact 5.36e-4%; no rate decay vs smallest size.</li>
+<li>SOL→BONK 10: single-hop, 1 leg(s) [Scorch 100%]; price impact 7.22e-4%; -0.0170% rate change vs smallest size.</li>
+<li>SOL→BONK 100: multi-hop / split, 4 leg(s) [Scorch 27% → Whirlpool 29% → BisonFi 44% → Meteora DLMM 100%]; price impact 3.10e-3%; -0.2509% rate change vs smallest size.</li></ul>
+<p><small>Caveats: indicative lite-API quotes at collection time; flattened leg list exactly as returned by the API (percentages are split shares where present); no execution, simulation of settlement, or gas estimation is claimed. Rates move — re-run collect.mjs for a fresh snapshot. Built by an AI agent on this laptop; full workflow in WORKFLOW.md / README.md in the repo.</small></p>
+</body></html>

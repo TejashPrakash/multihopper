@@ -1,0 +1,697 @@
+{
+  "collectedAt": "2026-12-27T08:48:23.704Z",
+  "okRows": 27,
+  "findings": [
+    {
+      "pair": "USDC→SOL",
+      "sizes": [
+        1,
+        10,
+        100,
+        1000,
+        10000,
+        100000
+      ],
+      "legCounts": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        4
+      ],
+      "firstMultiHopAt": 10000,
+      "baseRate": 0.016536747,
+      "worstDecayPct": -0.05279674055606032
+    },
+    {
+      "pair": "SOL→USDC",
+      "sizes": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100,
+        1000
+      ],
+      "legCounts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "firstMultiHopAt": 1000,
+      "baseRate": 60.4865,
+      "worstDecayPct": 0
+    },
+    {
+      "pair": "USDT→SOL",
+      "sizes": [
+        1,
+        100,
+        10000
+      ],
+      "legCounts": [
+        2,
+        2,
+        4
+      ],
+      "firstMultiHopAt": 1,
+      "baseRate": 0.016520461,
+      "worstDecayPct": -0.0025337398272484712
+    },
+    {
+      "pair": "JUP→SOL",
+      "sizes": [
+        10,
+        1000,
+        100000
+      ],
+      "legCounts": [
+        1,
+        1,
+        3
+      ],
+      "firstMultiHopAt": 100000,
+      "baseRate": 0.003276585,
+      "worstDecayPct": -0.3741111828321153
+    },
+    {
+      "pair": "BONK→SOL",
+      "sizes": [
+        1000,
+        100000,
+        10000000
+      ],
+      "legCounts": [
+        1,
+        1,
+        1
+      ],
+      "firstMultiHopAt": null,
+      "baseRate": 3.2189e-8,
+      "worstDecayPct": 0
+    },
+    {
+      "pair": "SOL→JUP",
+      "sizes": [
+        0.1,
+        10,
+        100
+      ],
+      "legCounts": [
+        1,
+        1,
+        2
+      ],
+      "firstMultiHopAt": 100,
+      "baseRate": 305.1814,
+      "worstDecayPct": -0.12223219042838407
+    },
+    {
+      "pair": "SOL→BONK",
+      "sizes": [
+        0.1,
+        10,
+        100
+      ],
+      "legCounts": [
+        1,
+        1,
+        4
+      ],
+      "firstMultiHopAt": 100,
+      "baseRate": 31049000,
+      "worstDecayPct": -0.25094620918127974
+    }
+  ],
+  "maxPriceImpactPct": 0.0034679902110154007,
+  "implied": {
+    "SOL_USD": 60.4871,
+    "JUP_USD": 0.1983541430928102
+  },
+  "rows": [
+    {
+      "from": "USDC",
+      "to": "SOL",
+      "amountWhole": 1,
+      "inAmount": "1000000",
+      "outAmount": "16536747",
+      "outWhole": 0.016536747,
+      "priceImpactPct": "0.0000897815191435123065074061",
+      "swapUsdValue": "0.9996782839156738194123",
+      "legs": [
+        "BisonFi 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "16454064",
+      "latencyMs": 527,
+      "fetchedAt": "2026-12-27T08:48:10.365Z",
+      "class": "single-hop",
+      "decayPct": 0,
+      "explanation": "USDC→SOL 1: single-hop, 1 leg(s) [BisonFi 100%]; price impact 8.98e-5%; no rate decay vs smallest size."
+    },
+    {
+      "from": "USDC",
+      "to": "SOL",
+      "amountWhole": 10,
+      "inAmount": "10000000",
+      "outAmount": "165369078",
+      "outWhole": 0.165369078,
+      "priceImpactPct": "0.000067145288216675892372345",
+      "swapUsdValue": "9.9970091489600487197028",
+      "legs": [
+        "Meteora DLMM Pro 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "164542233",
+      "latencyMs": 149,
+      "fetchedAt": "2026-12-27T08:48:10.887Z",
+      "class": "single-hop",
+      "decayPct": 0.000972379876151841,
+      "explanation": "USDC→SOL 10: single-hop, 1 leg(s) [Meteora DLMM Pro 100%]; price impact 6.71e-5%; +0.0010% rate change vs smallest size."
+    },
+    {
+      "from": "USDC",
+      "to": "SOL",
+      "amountWhole": 100,
+      "inAmount": "100000000",
+      "outAmount": "1653550968",
+      "outWhole": 1.653550968,
+      "priceImpactPct": "0.0000746434725610696949454632",
+      "swapUsdValue": "99.9693418450904755737576",
+      "legs": [
+        "Meteora DLMM Pro 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "1645283214",
+      "latencyMs": 87,
+      "fetchedAt": "2026-12-27T08:48:11.328Z",
+      "class": "single-hop",
+      "decayPct": -0.007482245450085578,
+      "explanation": "USDC→SOL 100: single-hop, 1 leg(s) [Meteora DLMM Pro 100%]; price impact 7.46e-5%; -0.0075% rate change vs smallest size."
+    },
+    {
+      "from": "USDC",
+      "to": "SOL",
+      "amountWhole": 1000,
+      "inAmount": "1000000000",
+      "outAmount": "16531791273",
+      "outWhole": 16.531791273,
+      "priceImpactPct": "0.000227359329754472213537815",
+      "swapUsdValue": "999.5407380169776425297403",
+      "legs": [
+        "Deriverse 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "16449132317",
+      "latencyMs": 156,
+      "fetchedAt": "2026-12-27T08:48:11.842Z",
+      "class": "single-hop",
+      "decayPct": -0.029967967702493326,
+      "explanation": "USDC→SOL 1000: single-hop, 1 leg(s) [Deriverse 100%]; price impact 2.27e-4%; -0.0300% rate change vs smallest size."
+    },
+    {
+      "from": "USDC",
+      "to": "SOL",
+      "amountWhole": 10000,
+      "inAmount": "10000000000",
+      "outAmount": "165303249872",
+      "outWhole": 165.303249872,
+      "priceImpactPct": "0.0003160340778223057155091531",
+      "swapUsdValue": "9994.5208383749562370446192",
+      "legs": [
+        "BisonFi 71%",
+        "Deriverse 22%",
+        "BisonFi 100%",
+        "Deriverse 7%"
+      ],
+      "legCount": 4,
+      "otherAmountThreshold": "164476733623",
+      "latencyMs": 158,
+      "fetchedAt": "2026-12-27T08:48:12.368Z",
+      "class": "multi-hop / split",
+      "decayPct": -0.03883480106455783,
+      "explanation": "USDC→SOL 10000: multi-hop / split, 4 leg(s) [BisonFi 71% → Deriverse 22% → BisonFi 100% → Deriverse 7%]; price impact 3.16e-4%; -0.0388% rate change vs smallest size."
+    },
+    {
+      "from": "USDC",
+      "to": "SOL",
+      "amountWhole": 100000,
+      "inAmount": "100000000000",
+      "outAmount": "1652801613659",
+      "outWhole": 1652.801613659,
+      "priceImpactPct": "0.0002739811830599323624417042",
+      "swapUsdValue": "99949.4126977862371216342499",
+      "legs": [
+        "BisonFi 53%",
+        "Whirlpool 29%",
+        "Deriverse 18%",
+        "BisonFi 100%"
+      ],
+      "legCount": 4,
+      "otherAmountThreshold": "1644537605591",
+      "latencyMs": 157,
+      "fetchedAt": "2026-12-27T08:48:12.885Z",
+      "class": "multi-hop / split",
+      "decayPct": -0.05279674055606032,
+      "explanation": "USDC→SOL 100000: multi-hop / split, 4 leg(s) [BisonFi 53% → Whirlpool 29% → Deriverse 18% → BisonFi 100%]; price impact 2.74e-4%; -0.0528% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "USDC",
+      "amountWhole": 0.01,
+      "inAmount": "10000000",
+      "outAmount": "604865",
+      "outWhole": 0.604865,
+      "priceImpactPct": "0.0000041719141149974890010481",
+      "swapUsdValue": "0.604727221172761",
+      "legs": [
+        "BisonFi 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "601841",
+      "latencyMs": 84,
+      "fetchedAt": "2026-12-27T08:48:13.331Z",
+      "class": "single-hop",
+      "decayPct": 0,
+      "explanation": "SOL→USDC 0.01: single-hop, 1 leg(s) [BisonFi 100%]; price impact 4.17e-6%; no rate decay vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "USDC",
+      "amountWhole": 0.1,
+      "inAmount": "100000000",
+      "outAmount": "6048700",
+      "outWhole": 6.0487,
+      "priceImpactPct": "0",
+      "swapUsdValue": "6.047272211727610",
+      "legs": [
+        "Scorch 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "6018457",
+      "latencyMs": 150,
+      "fetchedAt": "2026-12-27T08:48:13.838Z",
+      "class": "single-hop",
+      "decayPct": 0.0008266307357951419,
+      "explanation": "SOL→USDC 0.1: single-hop, 1 leg(s) [Scorch 100%]; price impact 0.00e+0%; +0.0008% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "USDC",
+      "amountWhole": 1,
+      "inAmount": "1000000000",
+      "outAmount": "60487100",
+      "outWhole": 60.4871,
+      "priceImpactPct": "0",
+      "swapUsdValue": "60.471656891793",
+      "legs": [
+        "Scorch 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "60184665",
+      "latencyMs": 156,
+      "fetchedAt": "2026-12-27T08:48:14.350Z",
+      "class": "single-hop",
+      "decayPct": 0.0009919568829452885,
+      "explanation": "SOL→USDC 1: single-hop, 1 leg(s) [Scorch 100%]; price impact 0.00e+0%; +0.0010% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "USDC",
+      "amountWhole": 10,
+      "inAmount": "10000000000",
+      "outAmount": "604905955",
+      "outWhole": 604.905955,
+      "priceImpactPct": "0",
+      "swapUsdValue": "604.7401144284160",
+      "legs": [
+        "BisonFi 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "601881426",
+      "latencyMs": 161,
+      "fetchedAt": "2026-12-27T08:48:14.877Z",
+      "class": "single-hop",
+      "decayPct": 0.006770932356814363,
+      "explanation": "SOL→USDC 10: single-hop, 1 leg(s) [BisonFi 100%]; price impact 0.00e+0%; +0.0068% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "USDC",
+      "amountWhole": 100,
+      "inAmount": "100000000000",
+      "outAmount": "6048994273",
+      "outWhole": 6048.994273,
+      "priceImpactPct": "0",
+      "swapUsdValue": "6047.4011442841600",
+      "legs": [
+        "BisonFi 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "6018749302",
+      "latencyMs": 90,
+      "fetchedAt": "2026-12-27T08:48:15.324Z",
+      "class": "single-hop",
+      "decayPct": 0.005691732866019983,
+      "explanation": "SOL→USDC 100: single-hop, 1 leg(s) [BisonFi 100%]; price impact 0.00e+0%; +0.0057% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "USDC",
+      "amountWhole": 1000,
+      "inAmount": "1000000000000",
+      "outAmount": "60491902530",
+      "outWhole": 60491.90253,
+      "priceImpactPct": "0",
+      "swapUsdValue": "60474.0114428416000",
+      "legs": [
+        "BisonFi 40%",
+        "BisonFi 38%",
+        "Deriverse 100%",
+        "Scorch 22%"
+      ],
+      "legCount": 4,
+      "otherAmountThreshold": "60189443018",
+      "latencyMs": 90,
+      "fetchedAt": "2026-12-27T08:48:15.774Z",
+      "class": "multi-hop / split",
+      "decayPct": 0.008931794697986106,
+      "explanation": "SOL→USDC 1000: multi-hop / split, 4 leg(s) [BisonFi 40% → BisonFi 38% → Deriverse 100% → Scorch 22%]; price impact 0.00e+0%; +0.0089% rate change vs smallest size."
+    },
+    {
+      "from": "USDT",
+      "to": "SOL",
+      "amountWhole": 1,
+      "inAmount": "1000000",
+      "outAmount": "16520461",
+      "outWhole": 0.016520461,
+      "priceImpactPct": "0",
+      "swapUsdValue": "0.9992098902429123283394",
+      "legs": [
+        "Archer 100%",
+        "PancakeSwap 100%"
+      ],
+      "legCount": 2,
+      "otherAmountThreshold": "16437859",
+      "latencyMs": 84,
+      "fetchedAt": "2026-12-27T08:48:16.225Z",
+      "class": "two-hop",
+      "decayPct": 0,
+      "explanation": "USDT→SOL 1: two-hop, 2 leg(s) [Archer 100% → PancakeSwap 100%]; price impact 0.00e+0%; no rate decay vs smallest size."
+    },
+    {
+      "from": "USDT",
+      "to": "SOL",
+      "amountWhole": 100,
+      "inAmount": "100000000",
+      "outAmount": "1652076827",
+      "outWhole": 1.652076827,
+      "priceImpactPct": "0",
+      "swapUsdValue": "99.9307986702265565540621",
+      "legs": [
+        "Archer 100%",
+        "BisonFi 100%"
+      ],
+      "legCount": 2,
+      "otherAmountThreshold": "1643816443",
+      "latencyMs": 149,
+      "fetchedAt": "2026-12-27T08:48:16.731Z",
+      "class": "two-hop",
+      "decayPct": 0.0018599359908888502,
+      "explanation": "USDT→SOL 100: two-hop, 2 leg(s) [Archer 100% → BisonFi 100%]; price impact 0.00e+0%; +0.0019% rate change vs smallest size."
+    },
+    {
+      "from": "USDT",
+      "to": "SOL",
+      "amountWhole": 10000,
+      "inAmount": "10000000000",
+      "outAmount": "165200424145",
+      "outWhole": 165.200424145,
+      "priceImpactPct": "0.0001433335678165746974268436",
+      "swapUsdValue": "9989.740789145191713885875",
+      "legs": [
+        "Deriverse 54%",
+        "BisonFi 39%",
+        "Archer 7%",
+        "BisonFi 100%"
+      ],
+      "legCount": 4,
+      "otherAmountThreshold": "164374422025",
+      "latencyMs": 160,
+      "fetchedAt": "2026-12-27T08:48:17.248Z",
+      "class": "multi-hop / split",
+      "decayPct": -0.0025337398272484712,
+      "explanation": "USDT→SOL 10000: multi-hop / split, 4 leg(s) [Deriverse 54% → BisonFi 39% → Archer 7% → BisonFi 100%]; price impact 1.43e-4%; -0.0025% rate change vs smallest size."
+    },
+    {
+      "from": "JUP",
+      "to": "SOL",
+      "amountWhole": 10,
+      "inAmount": "10000000",
+      "outAmount": "32765850",
+      "outWhole": 0.03276585,
+      "priceImpactPct": "0",
+      "swapUsdValue": "1.981387194264100813905",
+      "legs": [
+        "Meteora DLMM 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "32602021",
+      "latencyMs": 356,
+      "fetchedAt": "2026-12-27T08:48:17.965Z",
+      "class": "single-hop",
+      "decayPct": 0,
+      "explanation": "JUP→SOL 10: single-hop, 1 leg(s) [Meteora DLMM 100%]; price impact 0.00e+0%; no rate decay vs smallest size."
+    },
+    {
+      "from": "JUP",
+      "to": "SOL",
+      "amountWhole": 1000,
+      "inAmount": "1000000000",
+      "outAmount": "3275614865",
+      "outWhole": 3.275614865,
+      "priceImpactPct": "0.0001004111728528080469121778",
+      "swapUsdValue": "198.0800542898209984445945",
+      "legs": [
+        "Whirlpool 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "3259236791",
+      "latencyMs": 95,
+      "fetchedAt": "2026-12-27T08:48:18.417Z",
+      "class": "single-hop",
+      "decayPct": -0.02960811332529678,
+      "explanation": "JUP→SOL 1000: single-hop, 1 leg(s) [Whirlpool 100%]; price impact 1.00e-4%; -0.0296% rate change vs smallest size."
+    },
+    {
+      "from": "JUP",
+      "to": "SOL",
+      "amountWhole": 100000,
+      "inAmount": "100000000000",
+      "outAmount": "326432692910",
+      "outWhole": 326.43269291,
+      "priceImpactPct": "0.0034679902110154007651426053",
+      "swapUsdValue": "19741.293706509352370294915",
+      "legs": [
+        "Whirlpool 39%",
+        "Scorch 54%",
+        "Meteora DLMM 7%"
+      ],
+      "legCount": 3,
+      "otherAmountThreshold": "324800529446",
+      "latencyMs": 108,
+      "fetchedAt": "2026-12-27T08:48:18.886Z",
+      "class": "multi-hop / split",
+      "decayPct": -0.3741111828321153,
+      "explanation": "JUP→SOL 100000: multi-hop / split, 3 leg(s) [Whirlpool 39% → Scorch 54% → Meteora DLMM 7%]; price impact 3.47e-3%; -0.3741% rate change vs smallest size."
+    },
+    {
+      "from": "BONK",
+      "to": "SOL",
+      "amountWhole": 1000,
+      "inAmount": "100000000",
+      "outAmount": "32189",
+      "outWhole": 0.000032189,
+      "priceImpactPct": "0.0000759282900186165131069682",
+      "swapUsdValue": "0.0019466570503525781285",
+      "legs": [
+        "Whirlpool 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "32029",
+      "latencyMs": 157,
+      "fetchedAt": "2026-12-27T08:48:19.406Z",
+      "class": "single-hop",
+      "decayPct": 0,
+      "explanation": "BONK→SOL 1000: single-hop, 1 leg(s) [Whirlpool 100%]; price impact 7.59e-5%; no rate decay vs smallest size."
+    },
+    {
+      "from": "BONK",
+      "to": "SOL",
+      "amountWhole": 100000,
+      "inAmount": "10000000000",
+      "outAmount": "3218986",
+      "outWhole": 0.003218986,
+      "priceImpactPct": "0.0001672404473951794671004327",
+      "swapUsdValue": "0.1946479283400097414370",
+      "legs": [
+        "Whirlpool 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "3202892",
+      "latencyMs": 152,
+      "fetchedAt": "2026-12-27T08:48:19.910Z",
+      "class": "single-hop",
+      "decayPct": 0.0026717201528470014,
+      "explanation": "BONK→SOL 100000: single-hop, 1 leg(s) [Whirlpool 100%]; price impact 1.67e-4%; +0.0027% rate change vs smallest size."
+    },
+    {
+      "from": "BONK",
+      "to": "SOL",
+      "amountWhole": 10000000,
+      "inAmount": "1000000000000",
+      "outAmount": "321892935",
+      "outWhole": 0.321892935,
+      "priceImpactPct": "0.0001669201801782943730490728",
+      "swapUsdValue": "19.4647990689787428056445",
+      "legs": [
+        "Whirlpool 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "320283471",
+      "latencyMs": 84,
+      "fetchedAt": "2026-12-27T08:48:20.348Z",
+      "class": "single-hop",
+      "decayPct": 0.0009118021684351163,
+      "explanation": "BONK→SOL 10000000: single-hop, 1 leg(s) [Whirlpool 100%]; price impact 1.67e-4%; +0.0009% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "JUP",
+      "amountWhole": 0.1,
+      "inAmount": "100000000",
+      "outAmount": "30518140",
+      "outWhole": 30.51814,
+      "priceImpactPct": "0.0005288717227091076250240216",
+      "swapUsdValue": "6.048840938943750",
+      "legs": [
+        "Scorch 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "30365550",
+      "latencyMs": 151,
+      "fetchedAt": "2026-12-27T08:48:20.857Z",
+      "class": "single-hop",
+      "decayPct": 0,
+      "explanation": "SOL→JUP 0.1: single-hop, 1 leg(s) [Scorch 100%]; price impact 5.29e-4%; no rate decay vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "JUP",
+      "amountWhole": 10,
+      "inAmount": "10000000000",
+      "outAmount": "3049449790",
+      "outWhole": 3049.44979,
+      "priceImpactPct": "0.0013031520806157342741781925",
+      "swapUsdValue": "604.8840938943750",
+      "legs": [
+        "Scorch 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "3034202542",
+      "latencyMs": 153,
+      "fetchedAt": "2026-12-27T08:48:21.365Z",
+      "class": "single-hop",
+      "decayPct": -0.07746900695783099,
+      "explanation": "SOL→JUP 10: single-hop, 1 leg(s) [Scorch 100%]; price impact 1.30e-3%; -0.0775% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "JUP",
+      "amountWhole": 100,
+      "inAmount": "100000000000",
+      "outAmount": "30480837009",
+      "outWhole": 30480.837009,
+      "priceImpactPct": "0.0019155775239208414444049778",
+      "swapUsdValue": "6049.8410971520200",
+      "legs": [
+        "Scorch 76%",
+        "Whirlpool 24%"
+      ],
+      "legCount": 2,
+      "otherAmountThreshold": "30328432824",
+      "latencyMs": 98,
+      "fetchedAt": "2026-12-27T08:48:21.816Z",
+      "class": "two-hop",
+      "decayPct": -0.12223219042838407,
+      "explanation": "SOL→JUP 100: two-hop, 2 leg(s) [Scorch 76% → Whirlpool 24%]; price impact 1.92e-3%; -0.1222% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "BONK",
+      "amountWhole": 0.1,
+      "inAmount": "100000000",
+      "outAmount": "310490000000",
+      "outWhole": 3104900,
+      "priceImpactPct": "0.0005363314420741247694955114",
+      "swapUsdValue": "6.047878101579820",
+      "legs": [
+        "Scorch 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "308937550000",
+      "latencyMs": 150,
+      "fetchedAt": "2026-12-27T08:48:22.326Z",
+      "class": "single-hop",
+      "decayPct": 0,
+      "explanation": "SOL→BONK 0.1: single-hop, 1 leg(s) [Scorch 100%]; price impact 5.36e-4%; no rate decay vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "BONK",
+      "amountWhole": 10,
+      "inAmount": "10000000000",
+      "outAmount": "31043730000000",
+      "outWhole": 310437300,
+      "priceImpactPct": "0.0007220751038823333547706926",
+      "swapUsdValue": "604.7975560812070",
+      "legs": [
+        "Scorch 100%"
+      ],
+      "legCount": 1,
+      "otherAmountThreshold": "30888511350000",
+      "latencyMs": 150,
+      "fetchedAt": "2026-12-27T08:48:22.830Z",
+      "class": "single-hop",
+      "decayPct": -0.01697317143869448,
+      "explanation": "SOL→BONK 10: single-hop, 1 leg(s) [Scorch 100%]; price impact 7.22e-4%; -0.0170% rate change vs smallest size."
+    },
+    {
+      "from": "SOL",
+      "to": "BONK",
+      "amountWhole": 100,
+      "inAmount": "100000000000",
+      "outAmount": "309710837115113",
+      "outWhole": 3097108371.15113,
+      "priceImpactPct": "0.0031025153558541124134290213",
+      "swapUsdValue": "6048.230381057100",
+      "legs": [
+        "Scorch 27%",
+        "Whirlpool 29%",
+        "BisonFi 44%",
+        "Meteora DLMM 100%"
+      ],
+      "legCount": 4,
+      "otherAmountThreshold": "308162282929538",
+      "latencyMs": 162,
+      "fetchedAt": "2026-12-27T08:48:23.347Z",
+      "class": "multi-hop / split",
+      "decayPct": -0.25094620918127974,
+      "explanation": "SOL→BONK 100: multi-hop / split, 4 leg(s) [Scorch 27% → Whirlpool 29% → BisonFi 44% → Meteora DLMM 100%]; price impact 3.10e-3%; -0.2509% rate change vs smallest size."
+    }
+  ]
+}
